@@ -1,0 +1,28 @@
+/* Mặc định là Light Mode */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --accent-color: #0d6efd;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --border-color: #dee2e6;
+}
+
+/* Giao diện Cold Dark Mode (Tối lạnh & Xanh ánh kim) */
+[data-theme="dark"] {
+  --bg-color: #0f111a;
+  --text-color: #e0e6ed;
+  --card-bg: #1a1d27;
+  --accent-color: #4df0e1; /* Xanh ánh kim lạnh */
+  --header-bg: rgba(15, 17, 26, 0.85);
+  --border-color: #2a2e3d;
+}
+
+/* Thiết lập màu nền và màu chữ áp dụng toàn trang */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}

@@ -1,0 +1,721 @@
+/* --- CÀI ĐẶT CHUNG TOÀN TRANG --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- HEADER KÍNH MỜ --- */
+.glass-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--header-bg); /* Lấy màu nền từ theme.css */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(77, 240, 225, 0.2);
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 75px;
+}
+
+/* Logo sắc nét, font kiểu code */
+/* --- LOGO TRÊN THANH ĐIỀU HƯỚNG --- */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-logo {
+  height: 120px; /* Ép chiều cao nhỏ lại cho vừa vặn với Header */
+  width: auto; /* Chiều ngang tự động thu nhỏ theo tỷ lệ */
+
+  /* Vẫn giữ nguyên ma thuật đổi màu và xóa nền */
+  filter: invert(1) hue-rotate(170deg) brightness(1.2);
+  mix-blend-mode: screen;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột vào Logo */
+.logo-link:hover .nav-logo {
+  transform: scale(1.05); /* Phóng to nhẹ lên 5% */
+  filter: invert(1) hue-rotate(170deg) brightness(1.5); /* Sáng lên một chút */
+}
+
+/* Menu Navigation */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+.main-menu a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s;
+}
+.main-menu a:hover {
+  color: var(--accent-color);
+}
+.main-menu a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+.main-menu a:hover::after {
+  width: 100%;
+}
+
+/* Nút bấm (Like, Theme, GitHub) */
+.controls {
+  display: flex;
+  gap: 15px;
+}
+.action-btn {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none; /* Dành cho thẻ a làm nút */
+}
+.action-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+.action-btn i {
+  font-size: 1.1rem;
+}
+
+/* Các nút chỉ có Icon */
+.icon-only {
+  padding: 8px 12px;
+}
+#like-btn {
+  padding: 8px 15px;
+}
+
+/* --- PHẦN NỘI DUNG MAIN (CŨ) --- */
+main {
+  margin-top: 100px;
+}
+/* --- HERO SECTION --- */
+/* --- HERO SECTION (Bố cục 2 cột) --- */
+.hero-section {
+  display: flex;
+  align-items: center; /* Căn giữa cả 2 cột theo chiều dọc */
+  justify-content: space-between;
+  min-height: 80vh;
+  padding: 100px 0 50px 0;
+  gap: 50px;
+}
+
+/* --- CỘT TRÁI (Văn bản) --- */
+.hero-content {
+  flex: 1; /* Cho phép cột trái giãn nở */
+  max-width: 55%; /* Chiếm tối đa 55% chiều rộng */
+}
+
+.greeting {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Font Cyborg/Weapon cho tiêu đề */
+.cyborg-text {
+  font-family:
+    "Orbitron", sans-serif; /* Đảm bảo bạn đã chèn link font Orbitron ở thẻ <head> */
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  text-shadow:
+    2px 2px 0px rgba(77, 240, 225, 0.3),
+    -2px -2px 0px rgba(255, 255, 255, 0.1);
+  letter-spacing: 4px;
+}
+
+.role {
+  font-size: 2rem;
+  color: var(--text-color);
+  margin-bottom: 25px;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #a0aab2;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* Các nút bấm */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 4px; /* Góc cạnh sắc nét */
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.primary-btn {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  border: 1px solid var(--accent-color);
+}
+.primary-btn:hover {
+  background: transparent;
+  color: var(--accent-color);
+  box-shadow: 0 0 15px rgba(77, 240, 225, 0.4);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+.secondary-btn:hover {
+  border-color: var(--text-color);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- CỘT PHẢI (Hình ảnh) --- */
+.hero-visual {
+  flex: 1; /* Chiếm phần không gian còn lại */
+  display: flex;
+  justify-content: flex-end; /* Đẩy cụm hình ảnh sát lề phải */
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px; /* Giới hạn độ to của ảnh */
+  z-index: 1;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover; /* Đảm bảo ảnh không bị méo */
+  position: relative;
+  z-index: 2;
+  border: 2px solid var(--border-color);
+}
+
+/* Khung viền lệch tạo hiệu ứng chiều sâu (Tech style) */
+.cyber-frame {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent-color);
+  border-radius: 12px;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột vào ảnh */
+.image-wrapper:hover .cyber-frame {
+  top: 10px;
+  left: -10px;
+  box-shadow: 0 0 20px rgba(77, 240, 225, 0.3);
+}
+
+/* Các icon lơ lửng xung quanh */
+.tech-badge {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--bg-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(77, 240, 225, 0.2);
+}
+.badge-1 {
+  top: -10px;
+  left: -20px;
+}
+.badge-2 {
+  bottom: 20px;
+  right: -20px;
+}
+.highlight {
+  color: var(--accent-color);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+}
+.card-img {
+  height: 180px;
+  background: var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.tags {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tags span {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  color: var(--accent-color);
+}
+.section-spacing {
+  padding: 80px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* Đường kẻ mờ phân cách */
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--text-color);
+  margin-bottom: 40px;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+/* --- PHẦN KỸ NĂNG (SKILLS) --- */
+.skills-grid {
+  display: grid;
+  /* Tự động chia cột, tối thiểu 120px mỗi ô */
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 30px;
+}
+
+.skill-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 20px rgba(77, 240, 225, 0.1);
+}
+
+.skill-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain; /* Giữ nguyên tỷ lệ ảnh không bị méo */
+  /* Nếu bạn dùng ảnh nền trắng, có thể mở khóa dòng dưới để biến nó thành trong suốt giống logo */
+  /* mix-blend-mode: screen; filter: grayscale(100%) brightness(1.5); */
+}
+
+.skill-name {
+  font-weight: 600;
+  color: var(--text-color);
+  letter-spacing: 1px;
+}
+
+/* --- PHẦN VỀ TÔI / LIÊN HỆ (ABOUT) --- */
+.about-container {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-text {
+  color: #a0aab2;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%; /* Icon hình tròn */
+  color: var(--text-color);
+  font-size: 1.8rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  border-color: var(--accent-color);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(77, 240, 225, 0.5);
+}
+/* Khu vực chứa logo kỹ năng ở nửa trên thẻ */
+.skill-img-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #11141a;
+  padding: 20px;
+  height: 180px;
+  border-radius: 8px; /* Bo góc bên trong */
+  overflow: hidden; /* Bức tường thép: Ảnh nào to hơn sẽ bị giấu đi, không cho tràn ra ngoài */
+}
+
+/* Kích thước của hình ảnh/logo bên trong */
+.skill-main-img {
+  width: 200px !important; /* Ép cứng chiều ngang */
+  height: 200px !important; /* Ép cứng chiều dọc */
+  object-fit: contain; /* Giữ tỷ lệ, không làm méo ảnh */
+  transition: transform 0.3s ease;
+}
+/* ========================================================
+   HÌNH ẢNH DỰ ÁN 1: HERITAGE TREE (VẼ BẰNG CSS ART)
+======================================================== */
+.heritage-tree-bg {
+  background-color: #0c0e14; /* Nền tối thẫm như màn hình terminal */
+
+  /* 1. Vẽ lưới Radar/Cyber và luồng ánh sáng hắt từ dưới lên */
+  background-image:
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(77, 240, 225, 0.4) 0%,
+      transparent 60%
+    ),
+    linear-gradient(rgba(77, 240, 225, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 240, 225, 0.1) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    20px 20px;
+  background-position: center bottom;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+/* 2. Vẽ "Gốc cây" (Root Node) đang phát sáng ở chính giữa cạnh dưới */
+.heritage-tree-bg::before {
+  content: "";
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  /* Tạo vầng hào quang (glow) 3 lớp cho điểm sáng */
+  box-shadow:
+    0 0 10px var(--accent-color),
+    0 0 25px var(--accent-color),
+    0 0 45px var(--accent-color);
+}
+
+/* 3. In dòng chữ Terminal Log đè lên góc trái của khung ảnh */
+.heritage-tree-bg::after {
+  /* Dấu \A trong CSS dùng để xuống dòng */
+  content: "INIT // HERITAGE_TREE \A STATUS: WEBSOCKET ACTIVE \A NODES: REALTIME_SYNC";
+  white-space: pre-wrap;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  text-shadow: 0 0 5px rgba(77, 240, 225, 0.5);
+}
+/* ========================================================
+   HÌNH ẢNH DỰ ÁN 2: DATA AUTOMATION PIPELINE
+======================================================== */
+.data-pipeline-bg {
+  background-color: #080a10; /* Nền đen sâu hơn một chút để ra chất Hacker/Terminal */
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+
+  /* Tạo hiệu ứng sọc ngang mờ ảo giống màn hình máy tính cũ (Scanlines) */
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px
+  );
+  background-size: 100% 4px;
+}
+
+/* 1. Vẽ thanh tiến trình (Progress/Flow Bar) đang chạy dữ liệu */
+.data-pipeline-bg::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 15px;
+  width: 65%;
+  height: 3px;
+  /* Dải màu xanh nhạt dần tạo cảm giác luồng dữ liệu đang phóng đi */
+  background: linear-gradient(90deg, var(--accent-color), transparent);
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--accent-color);
+}
+
+/* 2. Dòng log Terminal mô phỏng quá trình crawl dữ liệu */
+.data-pipeline-bg::after {
+  content: ">> RUN: automation_pipeline \A >> CRAWLER: Playwright \A >> TARGET: FB_Reels_Metrics \A >> EXTRACT: Engagement_Data \A >> STATUS: [OK] 200_SUCCESS";
+  white-space: pre-wrap;
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--text-color);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+/* ========================================================
+   HÌNH ẢNH DỰ ÁN 3: OOP CONCEPTS WITH C++
+======================================================== */
+.oop-cpp-bg {
+  background-color: #0b0d14;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+
+  /* Tạo hiệu ứng giấy vẽ Blueprint với các điểm chấm (Dot Grid) */
+  background-image: radial-gradient(
+    rgba(77, 240, 225, 0.15) 1px,
+    transparent 1px
+  );
+  background-size: 15px 15px;
+}
+
+/* 1. Vẽ một sơ đồ khối UML (Class Box) phát sáng ở giữa */
+.oop-cpp-bg::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 80px;
+  height: 50px;
+  border: 1px solid rgba(77, 240, 225, 0.5);
+  border-radius: 4px;
+  background: rgba(11, 13, 20, 0.8);
+  box-shadow: 0 0 15px rgba(77, 240, 225, 0.1);
+
+  /* Đường gạch ngang đặc trưng chia tên Class và Thuộc tính trong UML */
+  background-image: linear-gradient(
+    rgba(77, 240, 225, 0.5),
+    rgba(77, 240, 225, 0.5)
+  );
+  background-size: 100% 1px;
+  background-position: center 15px;
+  background-repeat: no-repeat;
+}
+
+/* 2. Dòng Code C++ thuần túy thể hiện tính Đa hình và Kế thừa */
+.oop-cpp-bg::after {
+  /* Sử dụng các keyword đặc trưng của C++ như virtual, = 0 (hàm thuần ảo), con trỏ * */
+  content: "class Base { \A   virtual void init() = 0; \A }; \A \A class Node : public Base { \A   Node* next; \A };";
+  white-space: pre-wrap;
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font-family: "Courier New", Courier, monospace;
+  color: #a0aab2; /* Màu xám code */
+  font-size: 0.65rem;
+  line-height: 1.4;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+}
+/* ========================================================
+   PHẦN CHÂN TRANG (FOOTER)
+======================================================== */
+.system-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  padding: 25px 0;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #7a8a99; /* Xám tối hơn một chút để không tranh viền với nội dung chính */
+}
+
+/* --- TRẠNG THÁI HỆ THỐNG --- */
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Courier New", Courier, monospace; /* Font chữ giống Terminal */
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-color); /* Dùng màu xanh ánh kim đặc trưng */
+}
+
+/* Chấm tròn trạng thái */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  /* Gọi hiệu ứng nhấp nháy liên tục */
+  animation: heartbeat 2s infinite ease-in-out;
+}
+
+/* Hiệu ứng nhấp nháy (Keyframes) mô phỏng nhịp đập server */
+@keyframes heartbeat {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 8px var(--accent-color),
+      0 0 15px var(--accent-color);
+  }
+  50% {
+    opacity: 0.3;
+    box-shadow: 0 0 2px var(--accent-color);
+  }
+}
+
+/* --- RESPONSIVE (Dành cho màn hình điện thoại) --- */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+/* ========================================================
+   KHẮC PHỤC LOGO CHO GIAO DIỆN SÁNG (LIGHT MODE)
+======================================================== */
+[data-theme="light"] .nav-logo {
+  /* Trả logo về màu xanh dương nguyên bản */
+  filter: none;
+
+  /* Ma thuật xóa phông trắng: Biến nền trắng gốc của ảnh thành trong suốt */
+  mix-blend-mode: multiply;
+}
+
+/* Đổi lại hiệu ứng hover cho Light Mode (cho logo đậm màu hơn một chút khi di chuột) */
+[data-theme="light"] .logo-link:hover .nav-logo {
+  filter: brightness(0.8);
+  transform: scale(1.35); /* Vẫn giữ hiệu ứng phóng to */
+}
+/* ========================================================
+   CINEMATIC VIEWPORT (GSAP sẽ điều khiển hiển thị)
+======================================================== */
+.cinematic-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  visibility: hidden; /* Dùng visibility thay vì display để tránh giật layout */
+  opacity: 0;
+  overflow: hidden;
+  background-color: #010308;
+}
+
+.arctic-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 30%,
+    #112244 0%,
+    #050816 60%,
+    #010308 100%
+  );
+  opacity: 0;
+}
+
+.aurora-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  filter: blur(25px) contrast(1.2);
+}
+
+/* (Các lớp .aurora-layer và .aurora-cyan,... giữ nguyên vì CSS Animation cho loop vẫn là tối ưu nhất) */

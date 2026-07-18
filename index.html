@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png">
+
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+
+    <!-- Gọi file CSS màu sắc và bố cục -->
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- Gọi thư viện FontAwesome để hiển thị Icon (Ngôi sao, Mặt trăng, GitHub) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- CHÈN LINK FONT ORBITRON VÀO ĐÂY -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  </head>
+  </head>
+  <body>
+    <!-- HEADER GIAO DIỆN MỚI -->
+    <header class="glass-header">
+      <div class="container header-content">
+        <!-- Cụm Trái: Logo -->
+        <!-- Cụm Trái: Logo Bằng Hình Ảnh -->
+        <a href="#" class="logo-link">
+            <img src="assets/img/logo-sys.png" alt="Logo" class="nav-logo">
+        </a>
+
+        <!-- Cụm Giữa: Menu -->
+        <nav class="main-menu">
+          <ul>
+            <li><a href="#hero">Trang chủ</a></li>
+            <li><a href="#skills">Kỹ năng</a></li>
+            <li><a href="#projects">Dự án</a></li>
+            
+            <li><a href="#about">Về tôi</a></li>
+            <li class="easter-egg">
+              <a href="#" id="magic-btn" title="Bí mật vũ trụ"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Cụm Phải: Controls -->
+        <div class="controls">
+          <button id="like-btn" class="action-btn" title="Like Portfolio">
+            <i class="fa-solid fa-star"></i> <span id="like-count">12</span>
+          </button>
+          <button
+            id="theme-toggle"
+            class="action-btn icon-only"
+            title="Đổi giao diện"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <a
+            href="https://github.com/chauhoangthuc"
+            target="_blank"
+            class="action-btn icon-only"
+            title="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PHẦN NỘI DUNG CHÍNH (MAIN) -->
+    <main class="container">
+      <!-- PHẦN HERO 2 CỘT -->
+      <section id="hero" class="hero-section">
+        
+        <!-- Cột Trái: Chữ và Nút bấm -->
+        <div class="hero-content">
+          <p class="greeting">Xin chào, Tôi là</p>
+          <h1 class="cyborg-text">Hoàng Thúc</h1>
+          <h2 class="role">Backend & AI <span class="highlight">Intern</span></h2>
+          
+          <p class="description">
+            Sinh viên năm 1 chuyên ngành Kỹ thuật Phần mềm tại UIT. Tôi tập trung xây dựng kiến trúc Backend (Java/Spring Boot), kỹ thuật AI và phát triển các luồng tự động hóa dữ liệu để tối ưu hóa quy trình thực tế.
+          </p>
+          
+          <div class="hero-buttons">
+            <a href="#projects" class="btn primary-btn">Xem Dự Án</a>
+            <a href="#about" class="btn secondary-btn">Liên hệ</a>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Hình ảnh -->
+        <div class="hero-visual">
+          <div class="image-wrapper">
+            <!-- Thay 'assets/img/avatar.jpg' bằng đường dẫn ảnh thực tế của bạn -->
+            <img src="assets/img/avatar.jpg" alt="Hoàng Thúc. Profile" class="hero-image">
+            <!-- Khung viền trang trí phía sau ảnh tạo hiệu ứng công nghệ -->
+            <div class="cyber-frame"></div>
+          </div>
+        </div>
+
+      </section>
+    <!-- 2. PHẦN KỸ NĂNG (SKILLS) -->
+      <section id="skills" class="section-spacing">
+        <h2 class="section-title">Kỹ năng chuyên môn</h2>
+        
+        <div class="project-grid"> 
+          
+          <!-- Thẻ Kỹ năng 1: n8n -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/n8n.png" alt="n8n Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">n8n</h3>
+            <p class="skill-desc">Xây dựng các workflow tự động hóa phức tạp, tích hợp API và xử lý luồng dữ liệu tương tác đa nền tảng.</p>
+          </article>
+
+          <!-- Thẻ Kỹ năng 2: C++ -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/cpp.png" alt="C++ Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">C++</h3>
+            <p class="skill-desc">Lập trình hướng đối tượng chuyên sâu, quản lý bộ nhớ và phát triển các kiến trúc yêu cầu hiệu suất cao.</p>
+          </article>
+
+          <!-- Thẻ Kỹ năng 3: Java -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/java.png" alt="Java Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">Java / Spring Boot</h3>
+            <p class="skill-desc">Phát triển kiến trúc Backend mạnh mẽ, xử lý bảo mật, database và xây dựng hệ thống WebSocket realtime.</p>
+          </article>
+
+          <!-- Thẻ Kỹ năng 4: Docker -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/docker.png" alt="Docker Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">Docker</h3>
+            <p class="skill-desc">Đóng gói ứng dụng (containerization), đảm bảo tính nhất quán môi trường từ khâu phát triển đến triển khai.</p>
+          </article>
+
+          <!-- Thẻ Kỹ năng 5: JavaScript -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/javascript.png" alt="JavaScript Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">JavaScript</h3>
+            <p class="skill-desc">Thao tác DOM, xử lý sự kiện Frontend và viết kịch bản (scripting) phục vụ web scraping / automation.</p>
+          </article>
+
+          <!-- Thẻ Kỹ năng 6: Git -->
+          <article class="project-card skill-card-detailed">
+            <div class="card-img skill-img-wrapper">
+                <img src="assets/img/git.png" alt="Git Logo" class="skill-main-img">
+            </div>
+            <h3 class="skill-title">Git / GitHub</h3>
+            <p class="skill-desc">Hệ thống quản lý phiên bản (Version Control), kiểm soát mã nguồn và phối hợp làm việc nhóm hiệu quả.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">Dự án nổi bật</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <!-- Thêm class 'heritage-tree-bg' vào thẻ div này -->
+            <div class="card-img heritage-tree-bg"></div>
+            
+            <h3>Heritage Tree Project</h3>
+            <p>Ứng dụng web tích hợp cơ chế phát triển cộng đồng realtime.</p>
+            <div class="tags">
+              <span>Java</span> <span>Spring Boot</span> <span>WebSocket</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <!-- Thêm class 'data-pipeline-bg' vào thẻ div này -->
+            <div class="card-img data-pipeline-bg"></div>
+            
+            <h3>Data Automation Pipeline</h3>
+            <p>Hệ thống crawl và phân tích dữ liệu tương tác tự động.</p>
+            <div class="tags">
+              <span>Python</span> <span>n8n</span> <span>Playwright</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <!-- Thêm class 'oop-cpp-bg' vào thẻ div này -->
+            <div class="card-img oop-cpp-bg"></div>
+            
+            <h3>OOP Concepts with C++</h3>
+            <p>Nghiên cứu và ứng dụng lập trình hướng đối tượng chuyên sâu.</p>
+            <div class="tags"><span>C++</span> <span>Architecture</span></div>
+          </article>
+        </div>
+      </section>
+      <!-- 4. PHẦN VỀ TÔI / LIÊN HỆ (ABOUT) -->
+      <section id="about" class="section-spacing">
+        <div class="about-container">
+          <h2 class="section-title">Kết nối với tôi</h2>
+          <p class="about-text">
+            Tôi luôn cởi mở với những cơ hội hợp tác và phát triển các hệ thống phần mềm mới. Hãy liên hệ với tôi qua các nền tảng dưới đây:
+          </p>
+          <div class="social-links">
+            <!-- Thay # bằng link thực tế của bạn -->
+            <!-- Cú pháp là href="tel:Số-Điện-Thoại" (Nên ghi mã vùng +84 ở đầu) -->
+            <a href="tel:+84985448468" class="social-icon" title="Gọi điện">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+            <a href="https://www.facebook.com/thuc.chauhoang.5/" target="_blank" class="social-icon" title="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/thuctik24/" target="_blank" class="social-icon" title="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://discord.com/channels/@me" target="_blank" class="social-icon" title="Discord">
+              <i class="fa-brands fa-discord"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+   
+     <!-- ==============================================
+         CINEMATIC ULTIMATE SKILL: ARCTIC AURORA & METEORS
+    =============================================== -->
+    <div id="cinematic-viewport" class="cinematic-viewport">
+      <button id="close-cinematic" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Phase 2: Nền trời đêm Arctic Night -->
+      <div class="arctic-sky"></div>
+      
+      <!-- Phase 4 & 5: Lớp sương mù (Fog) và Cực quang (Aurora) -->
+      <div class="atmospheric-fog"></div>
+      <div class="aurora-container">
+        <div class="aurora-layer aurora-cyan"></div>
+        <div class="aurora-layer aurora-green"></div>
+        <div class="aurora-layer aurora-turquoise"></div>
+        <div class="aurora-layer aurora-purple"></div>
+        <div class="aurora-layer aurora-white"></div>
+      </div>
+
+      <!-- Khung vẽ Canvas cho Phase 3, 6, 7, 8 (Stars, Meteors, Shockwave, Magic Dust) -->
+      <canvas id="vfx-canvas"></canvas>
+      
+      <!-- Màn chớp sáng toàn cục (Global Illumination) -->
+      <div id="global-flash" class="global-flash"></div>
+    </div>
+     <!-- PHẦN CHÂN TRANG (FOOTER) -->
+    <footer class="system-footer">
+      <div class="container footer-content">
+        <!-- Cụm bên trái: Bản quyền -->
+        <p class="copyright">&copy; 2026 Hoàng Thúc. - Backend Architecture & Automation.</p>
+        
+        <!-- Cụm bên phải: Trạng thái hệ thống -->
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span class="status-text">All systems operational</span>
+        </div>
+      </div>
+    </footer>
+    <!-- Gọi file JavaScript -->
+     <!-- Thư viện GSAP cho Cinematic Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Code logic của bạn -->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+    <script src="js/main.js"></script>
+  </body>
+</html>
